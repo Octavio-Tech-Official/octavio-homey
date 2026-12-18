@@ -1,0 +1,63 @@
+{
+  "actions": [
+    {
+      "id": "set_preset",
+      "title": {
+        "en": "Select a preset",
+        "fr": "Choisir un preset"
+      },
+      "titleFormatted": {
+        "en": "Select preset [[preset]]",
+        "fr": "Choisir le preset [[preset]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "preset",
+          "title": {
+            "en": "Preset"
+          },
+          "values": [
+            {
+              "id": "1",
+              "title": {
+                "en": "Preset 1"
+              }
+            },
+            {
+              "id": "2",
+              "title": {
+                "en": "Preset 2"
+              }
+            },
+            {
+              "id": "3",
+              "title": {
+                "en": "Preset 3"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "octavio_preset_changed",
+      "title": {
+        "en": "The preset changed",
+        "fr": "Le preset a changé"
+      },
+      "tokens": [
+        {
+          "name": "preset",
+          "type": "string",
+          "title": {
+            "en": "Preset"
+          },
+          "example": "Cinema"
+        }
+      ]
+    }
+  ]
+}

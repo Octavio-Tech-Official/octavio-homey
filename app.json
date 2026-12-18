@@ -1,0 +1,403 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "fr.octavio",
+  "version": "1.0.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Octavio",
+    "fr": "Octavio"
+  },
+  "description": {
+    "en": "Your Octavio sound, part of every scene",
+    "fr": "Le son Octavio dans tous vos scénarios"
+  },
+  "category": [
+    "music"
+  ],
+  "brandColor": "#1A1A2E",
+  "permissions": [],
+  "author": {
+    "name": "Octavio"
+  },
+  "homepage": "https://octavio.fr",
+  "source": "https://github.com/Octavio-Tech-Official/octavio-homey",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "octavio_preset_changed",
+        "title": {
+          "en": "The preset changed",
+          "fr": "Le preset a changé"
+        },
+        "tokens": [
+          {
+            "name": "preset",
+            "type": "string",
+            "title": {
+              "en": "Preset"
+            },
+            "example": "Cinema"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=bridge"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_preset",
+        "title": {
+          "en": "Select a preset",
+          "fr": "Choisir un preset"
+        },
+        "titleFormatted": {
+          "en": "Select preset [[preset]]",
+          "fr": "Choisir le preset [[preset]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=bridge"
+          },
+          {
+            "type": "dropdown",
+            "name": "preset",
+            "title": {
+              "en": "Preset"
+            },
+            "values": [
+              {
+                "id": "1",
+                "title": {
+                  "en": "Preset 1"
+                }
+              },
+              {
+                "id": "2",
+                "title": {
+                  "en": "Preset 2"
+                }
+              },
+              {
+                "id": "3",
+                "title": {
+                  "en": "Preset 3"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Octavio Bridge"
+      },
+      "class": "speaker",
+      "capabilities": [
+        "onoff",
+        "volume_set",
+        "volume_up",
+        "volume_down",
+        "volume_mute",
+        "speaker_playing",
+        "speaker_next",
+        "speaker_prev",
+        "speaker_track",
+        "speaker_artist",
+        "speaker_album",
+        "media_input",
+        "octavio_preset",
+        "octavio_night",
+        "octavio_loudness",
+        "octavio_spatial",
+        "octavio_room_eq"
+      ],
+      "capabilitiesOptions": {
+        "media_input": {
+          "values": [
+            {
+              "id": "spdif",
+              "title": {
+                "en": "Optical",
+                "fr": "Optique"
+              }
+            },
+            {
+              "id": "aux1",
+              "title": {
+                "en": "RCA 1"
+              }
+            },
+            {
+              "id": "aux2",
+              "title": {
+                "en": "RCA 2"
+              }
+            },
+            {
+              "id": "usbc",
+              "title": {
+                "en": "USB-C"
+              }
+            },
+            {
+              "id": "stream",
+              "title": {
+                "en": "Streaming"
+              }
+            }
+          ]
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "discovery": "octavio-bridge",
+      "images": {
+        "small": "/drivers/bridge/assets/images/small.png",
+        "large": "/drivers/bridge/assets/images/large.png",
+        "xlarge": "/drivers/bridge/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "bridge",
+      "settings": [
+        {
+          "id": "token",
+          "type": "password",
+          "label": {
+            "en": "Token",
+            "fr": "Mot de passe"
+          },
+          "value": "",
+          "hint": {
+            "en": "Only if a password was enabled in the Octavio app (Advanced settings, Home automation).",
+            "fr": "Seulement si un mot de passe a été activé dans l'app Octavio (Réglages avancés, Domotique)."
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Octavio StreamG2"
+      },
+      "class": "speaker",
+      "capabilities": [
+        "onoff",
+        "volume_set",
+        "volume_up",
+        "volume_down",
+        "volume_mute",
+        "speaker_playing",
+        "speaker_next",
+        "speaker_prev",
+        "speaker_track",
+        "speaker_artist",
+        "speaker_album"
+      ],
+      "capabilitiesOptions": {},
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "discovery": "octavio-streamg2",
+      "images": {
+        "small": "/drivers/streamg2/assets/images/small.png",
+        "large": "/drivers/streamg2/assets/images/large.png",
+        "xlarge": "/drivers/streamg2/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "streamg2",
+      "settings": [
+        {
+          "id": "token",
+          "type": "password",
+          "label": {
+            "en": "Token",
+            "fr": "Mot de passe"
+          },
+          "value": "",
+          "hint": {
+            "en": "Only if a password was enabled in the Octavio app (Advanced settings, Home automation).",
+            "fr": "Seulement si un mot de passe a été activé dans l'app Octavio (Réglages avancés, Domotique)."
+          }
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "octavio_loudness": {
+      "type": "boolean",
+      "title": {
+        "en": "Loudness",
+        "fr": "Loudness"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "uiQuickAction": false,
+      "icon": "/assets/sound.svg"
+    },
+    "octavio_night": {
+      "type": "boolean",
+      "title": {
+        "en": "Night mode",
+        "fr": "Mode nuit"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "uiQuickAction": false,
+      "icon": "/assets/sound.svg"
+    },
+    "octavio_preset": {
+      "type": "enum",
+      "title": {
+        "en": "Preset",
+        "fr": "Preset"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "Preset 1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "Preset 2"
+          }
+        },
+        {
+          "id": "3",
+          "title": {
+            "en": "Preset 3"
+          }
+        },
+        {
+          "id": "custom",
+          "title": {
+            "en": "Modified settings",
+            "fr": "Réglages modifiés"
+          }
+        }
+      ],
+      "icon": "/assets/preset.svg"
+    },
+    "octavio_room_eq": {
+      "type": "boolean",
+      "title": {
+        "en": "Room calibration",
+        "fr": "Calibration de la pièce"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "uiQuickAction": false,
+      "icon": "/assets/sound.svg"
+    },
+    "octavio_spatial": {
+      "type": "boolean",
+      "title": {
+        "en": "Spatial mode",
+        "fr": "Mode spatial"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "uiQuickAction": false,
+      "icon": "/assets/sound.svg"
+    }
+  },
+  "discovery": {
+    "octavio-bridge": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "octavio-ctrl",
+        "protocol": "tcp"
+      },
+      "id": "{{txt.id}}",
+      "conditions": [
+        [
+          {
+            "field": "txt.model",
+            "match": {
+              "type": "string",
+              "value": "bridge"
+            }
+          }
+        ]
+      ]
+    },
+    "octavio-streamg2": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "octavio-ctrl",
+        "protocol": "tcp"
+      },
+      "id": "{{txt.id}}",
+      "conditions": [
+        [
+          {
+            "field": "txt.model",
+            "match": {
+              "type": "string",
+              "value": "streamg2"
+            }
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Preset",
+    "fr": "Preset"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "values": [
+    {
+      "id": "1",
+      "title": {
+        "en": "Preset 1"
+      }
+    },
+    {
+      "id": "2",
+      "title": {
+        "en": "Preset 2"
+      }
+    },
+    {
+      "id": "3",
+      "title": {
+        "en": "Preset 3"
+      }
+    },
+    {
+      "id": "custom",
+      "title": {
+        "en": "Modified settings",
+        "fr": "Réglages modifiés"
+      }
+    }
+  ],
+  "icon": "/assets/preset.svg"
+}

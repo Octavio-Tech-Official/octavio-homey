@@ -1,0 +1,15 @@
+[
+  {
+    "id": "token",
+    "type": "password",
+    "label": {
+      "en": "Token",
+      "fr": "Mot de passe"
+    },
+    "value": "",
+    "hint": {
+      "en": "Only if a password was enabled in the Octavio app (Advanced settings, Home automation).",
+      "fr": "Seulement si un mot de passe a été activé dans l'app Octavio (Réglages avancés, Domotique)."
+    }
+  }
+]

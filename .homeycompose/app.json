@@ -1,0 +1,33 @@
+{
+  "id": "fr.octavio",
+  "version": "1.0.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Octavio",
+    "fr": "Octavio"
+  },
+  "description": {
+    "en": "Your Octavio sound, part of every scene",
+    "fr": "Le son Octavio dans tous vos scénarios"
+  },
+  "category": [
+    "music"
+  ],
+  "brandColor": "#1A1A2E",
+  "permissions": [],
+  "author": {
+    "name": "Octavio"
+  },
+  "homepage": "https://octavio.fr",
+  "source": "https://github.com/Octavio-Tech-Official/octavio-homey",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  }
+}

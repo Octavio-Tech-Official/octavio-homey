@@ -1,0 +1,87 @@
+{
+  "name": {
+    "en": "Octavio Bridge"
+  },
+  "class": "speaker",
+  "capabilities": [
+    "onoff",
+    "volume_set",
+    "volume_up",
+    "volume_down",
+    "volume_mute",
+    "speaker_playing",
+    "speaker_next",
+    "speaker_prev",
+    "speaker_track",
+    "speaker_artist",
+    "speaker_album",
+    "media_input",
+    "octavio_preset",
+    "octavio_night",
+    "octavio_loudness",
+    "octavio_spatial",
+    "octavio_room_eq"
+  ],
+  "capabilitiesOptions": {
+    "media_input": {
+      "values": [
+        {
+          "id": "spdif",
+          "title": {
+            "en": "Optical",
+            "fr": "Optique"
+          }
+        },
+        {
+          "id": "aux1",
+          "title": {
+            "en": "RCA 1"
+          }
+        },
+        {
+          "id": "aux2",
+          "title": {
+            "en": "RCA 2"
+          }
+        },
+        {
+          "id": "usbc",
+          "title": {
+            "en": "USB-C"
+          }
+        },
+        {
+          "id": "stream",
+          "title": {
+            "en": "Streaming"
+          }
+        }
+      ]
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "discovery": "octavio-bridge",
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

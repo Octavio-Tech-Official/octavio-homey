@@ -1,0 +1,27 @@
+# Octavio for Homey
+
+Homey Pro app (SDK v3) for the Octavio Bridge and the Octavio StreamG2.
+
+- Discovery over mDNS (`_octavio-ctrl._tcp`, one driver per model).
+- Live state over the product's WebSocket `/v1/events`; commands over HTTP.
+- Both products: power, volume, mute, play/pause, next/previous, now playing
+  with album art.
+- Bridge: input (`media_input`), preset, night mode, loudness, spatial mode,
+  room calibration; Flow action "Select preset" and trigger "The preset
+  changed".
+- Optional token (device setting), if a password was enabled in the Octavio
+  app.
+
+Development (Node 24 recommended):
+
+```sh
+npm install
+npx homey app validate --level publish
+node test/harness.js <product-ip>   # device logic against a real product
+npx homey app run                   # on a Homey Pro (needs homey login)
+```
+
+The store images are placeholders built from the logo: the Homey App Store
+asks for a lifestyle app image and product photos for the drivers.
+
+`README.txt` is the App Store description (plain text).
