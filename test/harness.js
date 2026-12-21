@@ -1,7 +1,7 @@
 // Runs lib/OctavioDevice.js under Node against a real product, with a stand-in
 // for the Homey SDK.   node test/harness.js <device-ip>
 const Module = require('module');
-const ip = process.argv[2] || '10.0.0.27';
+const ip = process.argv[2] || '192.168.1.50';
 const caps = {};
 const capOptions = {};
 const triggers = [];

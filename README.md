@@ -21,7 +21,10 @@ node test/harness.js <product-ip>   # device logic against a real product
 npx homey app run                   # on a Homey Pro (needs homey login)
 ```
 
-The store images are placeholders built from the logo: the Homey App Store
-asks for a lifestyle app image and product photos for the drivers.
+`README.txt` is the App Store description (plain text). The IP control
+protocol is documented in
+[PROTOCOL.md](https://github.com/Octavio-Tech-Official/octavio-pro-drivers/blob/main/PROTOCOL.md).
 
-`README.txt` is the App Store description (plain text).
+## License
+
+MIT
