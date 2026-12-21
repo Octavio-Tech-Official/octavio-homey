@@ -1,3 +1,3 @@
-Control your Octavio Bridge sound processor and Octavio StreamG2 streamer from Homey: power, volume, mute, playback and now playing, and on the Bridge the input, presets, night mode, loudness, spatial mode and room calibration.
+The film starts, the lights dim and the sound adapts. With Octavio, your Harmony Bridge and StreamG2 become part of life at home: the music stops when you leave, and the living room turns into a cinema in one gesture.
 
-The products are found automatically on your local network. Every change made with the Octavio app or the remote appears in Homey at once.
+Your products are found automatically on your network, and Homey follows every change you make with the Octavio app or the remote, in real time.

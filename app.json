@@ -13,13 +13,13 @@
     "fr": "Octavio"
   },
   "description": {
-    "en": "Your Octavio sound, part of every scene",
-    "fr": "Le son Octavio dans tous vos scénarios"
+    "en": "Sound made for every moment at home",
+    "fr": "Un son pensé pour chaque moment de la maison"
   },
   "category": [
     "music"
   ],
-  "brandColor": "#1A1A2E",
+  "brandColor": "#000000",
   "permissions": [],
   "author": {
     "name": "Octavio"
