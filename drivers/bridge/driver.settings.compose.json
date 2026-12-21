@@ -3,7 +3,7 @@
     "id": "token",
     "type": "password",
     "label": {
-      "en": "Token",
+      "en": "Password",
       "fr": "Mot de passe"
     },
     "value": "",

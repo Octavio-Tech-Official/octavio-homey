@@ -3,6 +3,7 @@
 const Module = require('module');
 const ip = process.argv[2] || '10.0.0.27';
 const caps = {};
+const capOptions = {};
 const triggers = [];
 class Device {
   constructor() { this.listeners = {}; this.settings = { token: '' }; this.available = null; }
@@ -10,6 +11,8 @@ class Device {
   error(e) { console.log('   [error]', e && e.message); }
   hasCapability(c) { return DEVICE_CAPS.includes(c); }
   getCapabilityValue(c) { return caps[c]; }
+  getCapabilityOptions(c) { return capOptions[c] || {}; }
+  async setCapabilityOptions(c, o) { capOptions[c] = o; }
   async setCapabilityValue(c, v) { caps[c] = v; }
   registerCapabilityListener(c, fn) { this.listeners[c] = fn; }
   getSetting(k) { return this.settings[k]; }
@@ -51,6 +54,7 @@ const OctavioDevice = require('../lib/OctavioDevice');
   try { await d.listeners.media_input('stream'); } catch (e) { console.log('stream refused:'.padEnd(24), e.message); }
   await step('restore volume', 'volume_set', vol0);
   console.log('preset triggers:', JSON.stringify(triggers));
+  console.log('preset options:', JSON.stringify(capOptions.octavio_preset));
   d.onDeleted();
   process.exit(0);
 })();

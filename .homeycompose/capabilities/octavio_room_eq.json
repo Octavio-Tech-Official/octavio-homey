@@ -2,7 +2,7 @@
   "type": "boolean",
   "title": {
     "en": "Room calibration",
-    "fr": "Calibration de la pièce"
+    "fr": "Calibration acoustique"
   },
   "getable": true,
   "setable": true,

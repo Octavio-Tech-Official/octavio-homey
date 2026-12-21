@@ -12,31 +12,15 @@
       },
       "args": [
         {
-          "type": "dropdown",
+          "type": "autocomplete",
           "name": "preset",
           "title": {
             "en": "Preset"
           },
-          "values": [
-            {
-              "id": "1",
-              "title": {
-                "en": "Preset 1"
-              }
-            },
-            {
-              "id": "2",
-              "title": {
-                "en": "Preset 2"
-              }
-            },
-            {
-              "id": "3",
-              "title": {
-                "en": "Preset 3"
-              }
-            }
-          ]
+          "placeholder": {
+            "en": "Preset name",
+            "fr": "Nom du preset"
+          }
         }
       ]
     }

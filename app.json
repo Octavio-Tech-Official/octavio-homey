@@ -76,31 +76,15 @@
             "filter": "driver_id=bridge"
           },
           {
-            "type": "dropdown",
+            "type": "autocomplete",
             "name": "preset",
             "title": {
               "en": "Preset"
             },
-            "values": [
-              {
-                "id": "1",
-                "title": {
-                  "en": "Preset 1"
-                }
-              },
-              {
-                "id": "2",
-                "title": {
-                  "en": "Preset 2"
-                }
-              },
-              {
-                "id": "3",
-                "title": {
-                  "en": "Preset 3"
-                }
-              }
-            ]
+            "placeholder": {
+              "en": "Preset name",
+              "fr": "Nom du preset"
+            }
           }
         ]
       }
@@ -199,7 +183,7 @@
           "id": "token",
           "type": "password",
           "label": {
-            "en": "Token",
+            "en": "Password",
             "fr": "Mot de passe"
           },
           "value": "",
@@ -260,7 +244,7 @@
           "id": "token",
           "type": "password",
           "label": {
-            "en": "Token",
+            "en": "Password",
             "fr": "Mot de passe"
           },
           "value": "",
@@ -339,7 +323,7 @@
       "type": "boolean",
       "title": {
         "en": "Room calibration",
-        "fr": "Calibration de la pièce"
+        "fr": "Calibration acoustique"
       },
       "getable": true,
       "setable": true,

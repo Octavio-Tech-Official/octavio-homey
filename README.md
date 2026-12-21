@@ -9,8 +9,8 @@ Homey Pro app (SDK v3) for the Octavio Bridge and the Octavio StreamG2.
 - Bridge: input (`media_input`), preset, night mode, loudness, spatial mode,
   room calibration; Flow action "Select preset" and trigger "The preset
   changed".
-- Optional token (device setting), if a password was enabled in the Octavio
-  app.
+- Optional password (device setting), if a password was enabled in the
+  Octavio app.
 
 Development (Node 24 recommended):
 
