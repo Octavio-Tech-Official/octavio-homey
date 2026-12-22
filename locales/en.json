@@ -1,5 +1,6 @@
 {
   "not_connected": "The product cannot be reached",
   "stream_not_selectable": "Streaming starts from the phone or the streaming app",
-  "preset_not_selectable": "Choose a preset"
+  "preset_not_selectable": "Choose a preset",
+  "standby": "Turn the product on first"
 }

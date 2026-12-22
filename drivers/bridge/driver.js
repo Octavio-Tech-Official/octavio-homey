@@ -24,6 +24,10 @@ class BridgeDriver extends OctavioDriver {
           description: name === `Preset ${id}` ? undefined : `Preset ${id}`,
         }));
     });
+    this.homey.flow.getActionCard('set_spatial_algorithm').registerRunListener(async ({ device, algorithm }) => {
+      if (!device.client) throw new Error(this.homey.__('not_connected'));
+      await device.client.set('spatial_algorithm', algorithm);
+    });
   }
 }
 

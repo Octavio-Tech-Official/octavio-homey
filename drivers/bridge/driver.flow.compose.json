@@ -23,6 +23,42 @@
           }
         }
       ]
+    },
+    {
+      "id": "set_spatial_algorithm",
+      "$filter": "capabilities=octavio_spatial_algorithm",
+      "title": {
+        "en": "Select the spatial algorithm",
+        "fr": "Choisir l'algorithme spatial"
+      },
+      "titleFormatted": {
+        "en": "Select spatial algorithm [[algorithm]]",
+        "fr": "Choisir l'algorithme spatial [[algorithm]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "algorithm",
+          "title": {
+            "en": "Spatial algorithm",
+            "fr": "Algorithme spatial"
+          },
+          "values": [
+            {
+              "id": "ircam",
+              "label": {
+                "en": "StereoToSpatial by IRCAM"
+              }
+            },
+            {
+              "id": "thx",
+              "label": {
+                "en": "THX Spatial Audio"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "triggers": [

@@ -20,7 +20,8 @@
     "octavio_night",
     "octavio_loudness",
     "octavio_spatial",
-    "octavio_room_eq"
+    "octavio_room_eq",
+    "octavio_input_format"
   ],
   "capabilitiesOptions": {
     "media_input": {

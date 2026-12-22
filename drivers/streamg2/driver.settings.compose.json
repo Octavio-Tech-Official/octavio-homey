@@ -11,5 +11,51 @@
       "en": "Only if a password was enabled in the Octavio app (Advanced settings, Home automation).",
       "fr": "Seulement si un mot de passe a été activé dans l'app Octavio (Réglages avancés, Domotique)."
     }
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Volume",
+      "fr": "Volume"
+    },
+    "children": [
+      {
+        "id": "max_volume",
+        "type": "number",
+        "label": {
+          "en": "Maximum volume",
+          "fr": "Volume maximum"
+        },
+        "value": 100,
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "power_on_volume_last",
+        "type": "checkbox",
+        "label": {
+          "en": "Keep previous volume",
+          "fr": "Conserver le volume précédent"
+        },
+        "value": true
+      },
+      {
+        "id": "power_on_volume",
+        "type": "number",
+        "label": {
+          "en": "Volume on startup",
+          "fr": "Volume au démarrage"
+        },
+        "value": 30,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "hint": {
+          "en": "Used when \"Keep previous volume\" is off.",
+          "fr": "Utilisé quand « Conserver le volume précédent » est désactivé."
+        }
+      }
+    ]
   }
 ]

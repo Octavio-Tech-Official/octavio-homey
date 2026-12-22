@@ -1,0 +1,40 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Optical input format",
+    "fr": "Format de l'entrée optique"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "values": [
+    {
+      "id": "none",
+      "title": {
+        "en": "No signal",
+        "fr": "Aucun signal"
+      }
+    },
+    {
+      "id": "pcm",
+      "title": {
+        "en": "PCM"
+      }
+    },
+    {
+      "id": "ac3",
+      "title": {
+        "en": "AC-3 multichannel",
+        "fr": "AC-3 multicanal"
+      }
+    },
+    {
+      "id": "ac3_stereo",
+      "title": {
+        "en": "AC-3 stereo",
+        "fr": "AC-3 stéréo"
+      }
+    }
+  ],
+  "icon": "/assets/sound.svg"
+}

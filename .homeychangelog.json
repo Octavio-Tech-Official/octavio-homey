@@ -1,5 +1,9 @@
 {
   "1.0.1": {
     "en": "First version."
+  },
+  "1.1.0": {
+    "en": "Volume and preset settings, optical input format, spatial algorithm on THX products.",
+    "fr": "Réglages de volume et de presets, format de l'entrée optique, algorithme spatial sur les produits THX."
   }
 }

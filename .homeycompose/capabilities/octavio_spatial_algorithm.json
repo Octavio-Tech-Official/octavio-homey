@@ -1,0 +1,25 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Spatial algorithm",
+    "fr": "Algorithme spatial"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "values": [
+    {
+      "id": "ircam",
+      "title": {
+        "en": "StereoToSpatial by IRCAM"
+      }
+    },
+    {
+      "id": "thx",
+      "title": {
+        "en": "THX Spatial Audio"
+      }
+    }
+  ],
+  "icon": "/assets/sound.svg"
+}

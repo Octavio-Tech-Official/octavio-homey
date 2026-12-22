@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "fr.octavio",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -87,6 +87,46 @@
             }
           }
         ]
+      },
+      {
+        "id": "set_spatial_algorithm",
+        "title": {
+          "en": "Select the spatial algorithm",
+          "fr": "Choisir l'algorithme spatial"
+        },
+        "titleFormatted": {
+          "en": "Select spatial algorithm [[algorithm]]",
+          "fr": "Choisir l'algorithme spatial [[algorithm]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=bridge&capabilities=octavio_spatial_algorithm"
+          },
+          {
+            "type": "dropdown",
+            "name": "algorithm",
+            "title": {
+              "en": "Spatial algorithm",
+              "fr": "Algorithme spatial"
+            },
+            "values": [
+              {
+                "id": "ircam",
+                "label": {
+                  "en": "StereoToSpatial by IRCAM"
+                }
+              },
+              {
+                "id": "thx",
+                "label": {
+                  "en": "THX Spatial Audio"
+                }
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -113,7 +153,8 @@
         "octavio_night",
         "octavio_loudness",
         "octavio_spatial",
-        "octavio_room_eq"
+        "octavio_room_eq",
+        "octavio_input_format"
       ],
       "capabilitiesOptions": {
         "media_input": {
@@ -191,6 +232,281 @@
             "en": "Only if a password was enabled in the Octavio app (Advanced settings, Home automation).",
             "fr": "Seulement si un mot de passe a été activé dans l'app Octavio (Réglages avancés, Domotique)."
           }
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Volume",
+            "fr": "Volume"
+          },
+          "children": [
+            {
+              "id": "max_volume",
+              "type": "number",
+              "label": {
+                "en": "Maximum volume",
+                "fr": "Volume maximum"
+              },
+              "value": 100,
+              "min": 0,
+              "max": 100,
+              "step": 1
+            },
+            {
+              "id": "power_on_volume_last",
+              "type": "checkbox",
+              "label": {
+                "en": "Keep previous volume",
+                "fr": "Conserver le volume précédent"
+              },
+              "value": true
+            },
+            {
+              "id": "power_on_volume",
+              "type": "number",
+              "label": {
+                "en": "Volume on startup",
+                "fr": "Volume au démarrage"
+              },
+              "value": 30,
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "hint": {
+                "en": "Used when \"Keep previous volume\" is off.",
+                "fr": "Utilisé quand « Conserver le volume précédent » est désactivé."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Presets",
+            "fr": "Presets"
+          },
+          "children": [
+            {
+              "id": "boot_preset",
+              "type": "dropdown",
+              "label": {
+                "en": "Preset at startup",
+                "fr": "Preset au démarrage"
+              },
+              "value": "none",
+              "values": [
+                {
+                  "id": "none",
+                  "label": {
+                    "en": "None",
+                    "fr": "Aucun"
+                  }
+                },
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "Preset 1"
+                  }
+                },
+                {
+                  "id": "2",
+                  "label": {
+                    "en": "Preset 2"
+                  }
+                },
+                {
+                  "id": "3",
+                  "label": {
+                    "en": "Preset 3"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "auto_preset_spdif",
+              "type": "dropdown",
+              "label": {
+                "en": "Preset for Optical",
+                "fr": "Preset pour Optique"
+              },
+              "value": "none",
+              "values": [
+                {
+                  "id": "none",
+                  "label": {
+                    "en": "None",
+                    "fr": "Aucun"
+                  }
+                },
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "Preset 1"
+                  }
+                },
+                {
+                  "id": "2",
+                  "label": {
+                    "en": "Preset 2"
+                  }
+                },
+                {
+                  "id": "3",
+                  "label": {
+                    "en": "Preset 3"
+                  }
+                }
+              ],
+              "hint": {
+                "en": "A preset can be tied to one input only.",
+                "fr": "Un preset ne peut être lié qu'à une seule entrée."
+              }
+            },
+            {
+              "id": "auto_preset_aux1",
+              "type": "dropdown",
+              "label": {
+                "en": "Preset for RCA 1",
+                "fr": "Preset pour RCA 1"
+              },
+              "value": "none",
+              "values": [
+                {
+                  "id": "none",
+                  "label": {
+                    "en": "None",
+                    "fr": "Aucun"
+                  }
+                },
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "Preset 1"
+                  }
+                },
+                {
+                  "id": "2",
+                  "label": {
+                    "en": "Preset 2"
+                  }
+                },
+                {
+                  "id": "3",
+                  "label": {
+                    "en": "Preset 3"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "auto_preset_aux2",
+              "type": "dropdown",
+              "label": {
+                "en": "Preset for RCA 2",
+                "fr": "Preset pour RCA 2"
+              },
+              "value": "none",
+              "values": [
+                {
+                  "id": "none",
+                  "label": {
+                    "en": "None",
+                    "fr": "Aucun"
+                  }
+                },
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "Preset 1"
+                  }
+                },
+                {
+                  "id": "2",
+                  "label": {
+                    "en": "Preset 2"
+                  }
+                },
+                {
+                  "id": "3",
+                  "label": {
+                    "en": "Preset 3"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "auto_preset_usbc",
+              "type": "dropdown",
+              "label": {
+                "en": "Preset for USB-C",
+                "fr": "Preset pour USB-C"
+              },
+              "value": "none",
+              "values": [
+                {
+                  "id": "none",
+                  "label": {
+                    "en": "None",
+                    "fr": "Aucun"
+                  }
+                },
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "Preset 1"
+                  }
+                },
+                {
+                  "id": "2",
+                  "label": {
+                    "en": "Preset 2"
+                  }
+                },
+                {
+                  "id": "3",
+                  "label": {
+                    "en": "Preset 3"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "auto_preset_stream",
+              "type": "dropdown",
+              "label": {
+                "en": "Preset for Streaming",
+                "fr": "Preset pour Streaming"
+              },
+              "value": "none",
+              "values": [
+                {
+                  "id": "none",
+                  "label": {
+                    "en": "None",
+                    "fr": "Aucun"
+                  }
+                },
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "Preset 1"
+                  }
+                },
+                {
+                  "id": "2",
+                  "label": {
+                    "en": "Preset 2"
+                  }
+                },
+                {
+                  "id": "3",
+                  "label": {
+                    "en": "Preset 3"
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -252,11 +568,97 @@
             "en": "Only if a password was enabled in the Octavio app (Advanced settings, Home automation).",
             "fr": "Seulement si un mot de passe a été activé dans l'app Octavio (Réglages avancés, Domotique)."
           }
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Volume",
+            "fr": "Volume"
+          },
+          "children": [
+            {
+              "id": "max_volume",
+              "type": "number",
+              "label": {
+                "en": "Maximum volume",
+                "fr": "Volume maximum"
+              },
+              "value": 100,
+              "min": 0,
+              "max": 100,
+              "step": 1
+            },
+            {
+              "id": "power_on_volume_last",
+              "type": "checkbox",
+              "label": {
+                "en": "Keep previous volume",
+                "fr": "Conserver le volume précédent"
+              },
+              "value": true
+            },
+            {
+              "id": "power_on_volume",
+              "type": "number",
+              "label": {
+                "en": "Volume on startup",
+                "fr": "Volume au démarrage"
+              },
+              "value": 30,
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "hint": {
+                "en": "Used when \"Keep previous volume\" is off.",
+                "fr": "Utilisé quand « Conserver le volume précédent » est désactivé."
+              }
+            }
+          ]
         }
       ]
     }
   ],
   "capabilities": {
+    "octavio_input_format": {
+      "type": "enum",
+      "title": {
+        "en": "Optical input format",
+        "fr": "Format de l'entrée optique"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "values": [
+        {
+          "id": "none",
+          "title": {
+            "en": "No signal",
+            "fr": "Aucun signal"
+          }
+        },
+        {
+          "id": "pcm",
+          "title": {
+            "en": "PCM"
+          }
+        },
+        {
+          "id": "ac3",
+          "title": {
+            "en": "AC-3 multichannel",
+            "fr": "AC-3 multicanal"
+          }
+        },
+        {
+          "id": "ac3_stereo",
+          "title": {
+            "en": "AC-3 stereo",
+            "fr": "AC-3 stéréo"
+          }
+        }
+      ],
+      "icon": "/assets/sound.svg"
+    },
     "octavio_loudness": {
       "type": "boolean",
       "title": {
@@ -341,6 +743,31 @@
       "setable": true,
       "uiComponent": "toggle",
       "uiQuickAction": false,
+      "icon": "/assets/sound.svg"
+    },
+    "octavio_spatial_algorithm": {
+      "type": "enum",
+      "title": {
+        "en": "Spatial algorithm",
+        "fr": "Algorithme spatial"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        {
+          "id": "ircam",
+          "title": {
+            "en": "StereoToSpatial by IRCAM"
+          }
+        },
+        {
+          "id": "thx",
+          "title": {
+            "en": "THX Spatial Audio"
+          }
+        }
+      ],
       "icon": "/assets/sound.svg"
     }
   },
